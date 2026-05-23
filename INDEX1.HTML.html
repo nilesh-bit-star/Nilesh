@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Select | Premium Movie Reviews</title>
+
+    <style>
+        /* Element Selectors (Syllabus: CSS syntax & selectors) */
+        body {
+            background-color: #f4f4f9; /* Syllabus: background property */
+            color: #333333;            /* Syllabus: color property */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Syllabus: font property */
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Link State Selectors (Syllabus: Link properties) */
+        a:link {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        a:visited {
+            color: #551a8b;
+        }
+        a:hover {
+            color: #ff3300;
+            text-decoration: underline; /* Syllabus: text property */
+        }
+        a:active {
+            color: #ff0000;
+        }
+
+        /* Layout Container Styling */
+        .main-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-collapse: collapse;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header CSS */
+        .header-section {
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .header-title {
+            font-family: 'Arial Black', Gadget, sans-serif;
+            font-size: 3rem;
+            margin: 0 0 5px 0;
+            letter-spacing: 2px;
+        }
+        .header-subtitle {
+            font-family: 'Verdana', sans-serif;
+            font-style: italic;
+            color: #cccccc;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* Navigation Bar CSS */
+        .navbar {
+            width: 100%;
+            background-color: #eeeeee;
+            border-bottom: 2px solid #cccccc;
+            border-collapse: collapse;
+        }
+        .navbar td {
+            width: 25%;
+            text-align: center;
+            padding: 12px;
+        }
+        .navbar a {
+            font-weight: bold;
+            color: #333333;
+            display: block;
+        }
+        .navbar a:hover {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        /* Content Wrapper */
+        .content-area {
+            padding: 35px;
+        }
+
+        /* Spotlight/Featured Section */
+        .spotlight {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .spotlight h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2rem;
+            margin-bottom: 5px;
+            color: #111111;
+        }
+        .spotlight hr {
+            width: 60%;
+            border: 0;
+            height: 2px;
+            background-color: #000000;
+            margin: 15px auto;
+        }
+        .spotlight-text {
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Trending Section & Cards */
+        .section-title {
+            font-size: 1.5rem;
+            border-bottom: 2px solid #111111;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+        .movie-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 15px 0;
+        }
+        .movie-card {
+            background-color: #fffaf0;
+            border: 1px solid #dddddd;
+            padding: 20px;
+            text-align: center;
+            vertical-align: top;
+            width: 33%;
+            border-radius: 4px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .movie-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .movie-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .movie-desc {
+            font-size: 0.9rem;
+            color: #555555;
+            min-height: 60px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Interactive Details Buttons */
+        .btn-details {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            width: 80%;
+            transition: background-color 0.2s;
+        }
+        .btn-details:hover {
+            background-color: #0066cc;
+        }
+
+        /* Club Registration Form Table */
+        .form-card {
+            background-color: #ffffff;
+            border: 1px solid #000000;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        .form-table {
+            width: 100%;
+        }
+        .form-table td {
+            padding: 8px 0;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cccccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        
+        /* Form Action Buttons */
+        .btn-submit {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .btn-submit:hover {
+            background-color: #004ca3;
+        }
+        .btn-reset {
+            background-color: #888888;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+            margin-left: 5px;
+        }
+        .btn-reset:hover {
+            background-color: #666666;
+        }
+
+        /* External Frame */
+        .iframe-container {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .iframe-label {
+            font-size: 0.85rem;
+            color: #666666;
+            margin-bottom: 10px;
+            display: block;
+        }
+        iframe {
+            border: 1px solid #cccccc;
+        }
+
+        /* Footer CSS */
+        .footer-section {
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="main-container">
+        <tr>
+            <td>
+
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td class="header-section">
+                            <h1 class="header-title">CINEMA SELECT</h1>
+                            <p class="header-subtitle">Your Guide to the Silver Screen</p>
+                        </td>
+                    </tr>
+                </table>
+
+                <table class="navbar">
+                    <tr>
+                        <td><a href="#featured">FEATURED</a></td>
+                        <td><a href="#trending">TRENDING</a></td>
+                        <td><a href="#request">REQUEST</a></td>
+                        <td><a href="https://www.imdb.com" target="_blank">IMDB</a></td>
+                    </tr>
+                </table>
+
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td class="content-area">
+                            
+                            <div class="spotlight">
+                                <h2 id="featured">Spotlight: The Matrix</h2>
+                                <hr>
+                                <p class="spotlight-text" style="color: #111111; font-weight: 500;">
+                                    A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers. A must-watch for every engineering student.
+                                </p>
+                            </div>
+
+                            <h3 id="trending" class="section-title">Trending This Week</h3>
+                            <table class="movie-table">
+                                <tr>
+                                    
+                                    <td class="movie-card">
+                                        <span class="movie-title">OPPENHEIMER</span>
+                                        <span class="movie-desc">The story of the brilliant American scientist and the atomic bomb.</span>
+                                        <button class="btn-details" data-movie="Oppenheimer">DETAILS</button>
+                                    </td>
+
+                                    <td class="movie-card">
+                                        <span class="movie-title">DUNE: PART TWO</span>
+                                        <span class="movie-desc">Paul Atreides unites with the Fremen on a warpath of revenge.</span>
+                                        <button class="btn-details" data-movie="Dune: Part Two">DETAILS</button>
+                                    </td>
+
+                                    <td class="movie-card">
+                                        <span class="movie-title">INTERSTELLAR</span>
+                                        <span class="movie-desc">Explorers travel through a wormhole in space to save humanity.</span>
+                                        <button class="btn-details" data-movie="Interstellar">DETAILS</button>
+                                    </td>
+
+                                </tr>
+                            </table>
+
+                            <div class="form-card">
+                                <h3 id="request" style="margin-top: 0;">Join the Critics Club</h3>
+                                <p style="margin-bottom: 20px;">Submit a movie review or suggestion below:</p>
+                                
+                                <form action="#" method="get">
+                                    <table class="form-table">
+                                        <tr>
+                                            <td width="30%"><b>Full Name:</b></td>
+                                            <td><input type="text" name="usr" placeholder="Enter your full name"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Genre:</b></td>
+                                            <td>
+                                                <select name="genre">
+                                                    <option>Science Fiction</option>
+                                                    <option>Action</option>
+                                                    <option>Drama</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="vertical-align: top;"><b>Comments:</b></td>
+                                            <td><textarea name="pitch" rows="4" placeholder="Write your pitch here..."></textarea></td>
+                                        </tr>
+                                        <tr>
+                                            <td></td>
+                                            <td>
+                                                <input type="submit" value="SEND" class="btn-submit"> 
+                                                <input type="reset" value="CLEAR" class="btn-reset">
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </form>
+                            </div>
+
+                            <div class="iframe-container">
+                                <span class="iframe-label">Academy Awards External View:</span>
+                                <iframe src="https://en.wikipedia.org/wiki/Academy_Awards" width="100%" height="250"></iframe>
+                            </div>
+
+                        </td>
+                    </tr>
+                </table>
+
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td class="footer-section">
+                            &copy; 2026 Cinema Select by NILESH | IT Workshop Project
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // 1. Basic Interactive Elements: Event Listeners for Details buttons
+            const detailsButtons = document.querySelectorAll(".btn-details");
+            
+            detailsButtons.forEach(button => {
+                button.addEventListener("click", function() {
+                    const movieTitle = this.getAttribute("data-movie");
+                    let detailsMessage = "";
+
+                    // Assign detailed information dynamically based on button clicked
+                    if (movieTitle === "Oppenheimer") {
+                        detailsMessage = "Oppenheimer (2023):\n\nDirected by Christopher Nolan, this epic biographical thriller chronicles the life of J. Robert Oppenheimer and his role in the development of the atomic bomb.";
+                    } else if (movieTitle === "Dune: Part Two") {
+                        detailsMessage = "Dune: Part Two (2024):\n\nDirected by Denis Villeneuve, this visual masterpiece continues Paul Atreides' mythic journey as he seeks revenge against the conspirators who destroyed his family.";
+                    } else if (movieTitle === "Interstellar") {
+                        detailsMessage = "Interstellar (2014):\n\nDirected by Christopher Nolan, this sci-fi classic explores space, gravity anomalies, time-dilation, and humanity's survival through a wormhole adventure.";
+                    }
+
+                    alert(detailsMessage);
+                });
+            });
+
+            // 2. Client-side Form Validation
+            const form = document.querySelector("form");
+            
+            form.addEventListener("submit", function(event) {
+                const nameValue = document.getElementsByName("usr")[0].value.trim();
+                const genreValue = document.getElementsByName("genre")[0].value;
+                const commentsValue = document.getElementsByName("pitch")[0].value.trim();
+
+                // Validation Rule: Full Name cannot be empty
+                if (nameValue === "") {
+                    alert("Validation Error: Please enter your Full Name before submitting.");
+                    event.preventDefault(); // Prevents form submission
+                    return;
+                }
+
+                // Validation Rule: Comments cannot be empty
+                if (commentsValue === "") {
+                    alert("Validation Error: Please share your comments or recommendations.");
+                    event.preventDefault(); // Prevents form submission
+                    return;
+                }
+
+                // Success Message
+                alert(`Success!\n\nThank you, ${nameValue}. Your suggestion for a "${genreValue}" movie has been sent to our editorial board.`);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
